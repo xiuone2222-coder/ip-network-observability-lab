@@ -1,0 +1,10 @@
+groups:
+  - name: windows_lab
+    rules:
+      - alert: IntegrationLabTargetDown
+        expr: up{job="windows_lab"} == 0
+        for: 12s
+        labels:
+          severity: warning
+        annotations:
+          summary: The lab exporter cannot be scraped.
