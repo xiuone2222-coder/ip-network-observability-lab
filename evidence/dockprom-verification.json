@@ -1,0 +1,37 @@
+{
+  "checked_utc": "2026-12-03T09:56:40Z",
+  "dockprom_upstream_revision": "e7788b4fa60b0ed7b666205fbebdf41ead3cdce9",
+  "monitor_network_internal": true,
+  "prometheus_targets": [
+    {
+      "job": "cadvisor",
+      "health": "up"
+    },
+    {
+      "job": "nodeexporter",
+      "health": "up"
+    },
+    {
+      "job": "prometheus",
+      "health": "up"
+    },
+    {
+      "job": "pushgateway",
+      "health": "up"
+    }
+  ],
+  "alertmanager_ready": true,
+  "dashboard": {
+    "name": "Dockprom · Linux container telemetry",
+    "panels": 3
+  },
+  "sample": {
+    "name": "integration-dockprom-sample",
+    "memory_bytes": 1347584,
+    "cpu_seconds": 0.1823
+  },
+  "grafana_data_source": {
+    "cadvisor_up": 1,
+    "memory_bytes": 1347584
+  }
+}

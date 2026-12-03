@@ -1,0 +1,7 @@
+checked_utc,phase,router,interface,administrative_status,operational_status
+2026-12-03T09:55:09.773541+00:00,baseline,r1,eth1,up,up
+2026-12-03T09:55:09.773541+00:00,baseline,r4,eth1,up,up
+2026-12-03T09:55:12.354713+00:00,fault,r1,eth1,down,not_reported
+2026-12-03T09:55:12.354713+00:00,fault,r4,eth1,up,up
+2026-12-03T09:55:14.817060+00:00,recovered,r1,eth1,up,up
+2026-12-03T09:55:14.817060+00:00,recovered,r4,eth1,up,up

@@ -1,0 +1,2 @@
+message: integration-gitops-v1
+image: busybox:1.37.0

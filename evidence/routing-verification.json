@@ -1,0 +1,380 @@
+{
+  "checked_utc": "2026-12-03T09:47:26.040733+00:00",
+  "lab": "ip-obs-diamond",
+  "management_network_internal": true,
+  "sessions": {
+    "r1": {
+      "full_ospf_neighbors": [
+        "10.250.255.2",
+        "10.250.255.3"
+      ],
+      "established_bgp_peers": [
+        "10.250.255.2",
+        "10.250.255.3",
+        "10.250.255.4"
+      ]
+    },
+    "r2": {
+      "full_ospf_neighbors": [
+        "10.250.255.1",
+        "10.250.255.4"
+      ],
+      "established_bgp_peers": [
+        "10.250.255.1",
+        "10.250.255.3",
+        "10.250.255.4"
+      ]
+    },
+    "r3": {
+      "full_ospf_neighbors": [
+        "10.250.255.1",
+        "10.250.255.4"
+      ],
+      "established_bgp_peers": [
+        "10.250.255.1",
+        "10.250.255.2",
+        "10.250.255.4"
+      ]
+    },
+    "r4": {
+      "full_ospf_neighbors": [
+        "10.250.255.2",
+        "10.250.255.3"
+      ],
+      "established_bgp_peers": [
+        "10.250.255.1",
+        "10.250.255.2",
+        "10.250.255.3"
+      ]
+    }
+  },
+  "primary_route": {
+    "dst": "10.250.104.2",
+    "gateway": "10.250.11.2",
+    "dev": "eth1",
+    "prefsrc": "10.250.11.1",
+    "flags": [],
+    "uid": 0,
+    "cache": []
+  },
+  "backup_route": {
+    "dst": "10.250.104.2",
+    "gateway": "10.250.12.2",
+    "dev": "eth2",
+    "prefsrc": "10.250.12.1",
+    "flags": [],
+    "uid": 0,
+    "cache": []
+  },
+  "restored_route": {
+    "dst": "10.250.104.2",
+    "gateway": "10.250.11.2",
+    "dev": "eth1",
+    "prefsrc": "10.250.11.1",
+    "flags": [],
+    "uid": 0,
+    "cache": []
+  },
+  "probe_period_target_s": 0.2,
+  "baseline_ping": "PING 10.250.104.2 (10.250.104.2) 56(84) bytes of data.\n64 bytes from 10.250.104.2: icmp_seq=1 ttl=61 time=1.76 ms\n64 bytes from 10.250.104.2: icmp_seq=2 ttl=61 time=0.149 ms\n64 bytes from 10.250.104.2: icmp_seq=3 ttl=61 time=0.128 ms\n\n--- 10.250.104.2 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2026ms\nrtt min/avg/max/mdev = 0.128/0.677/1.756/0.762 ms\n",
+  "failover": {
+    "first_confirmed_ping_s": 0.228,
+    "probes": [
+      {
+        "elapsed_s": 0.029,
+        "next_hop": null,
+        "ping_received": false
+      },
+      {
+        "elapsed_s": 0.228,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 0.425,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 0.628,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      }
+    ]
+  },
+  "failback": {
+    "first_confirmed_ping_s": 10.32,
+    "probes": [
+      {
+        "elapsed_s": 0.039,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 0.231,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 0.434,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 0.661,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 0.861,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 1.057,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 1.259,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 1.455,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 1.659,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 1.859,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 2.069,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 2.293,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 2.482,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 2.673,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 2.881,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 3.09,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 3.28,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 3.481,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 3.679,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 3.881,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 4.081,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 4.283,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 4.494,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 4.683,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 4.887,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 5.084,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 5.297,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 5.493,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 5.726,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 5.896,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 6.096,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 6.296,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 6.501,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 6.698,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 6.906,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 7.104,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 7.304,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 7.508,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 7.707,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 7.912,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 8.112,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 8.309,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 8.51,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 8.716,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 8.91,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 9.118,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 9.314,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 9.52,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 9.73,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 9.922,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 10.119,
+        "next_hop": "10.250.12.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 10.32,
+        "next_hop": "10.250.11.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 10.531,
+        "next_hop": "10.250.11.2",
+        "ping_received": true
+      },
+      {
+        "elapsed_s": 10.763,
+        "next_hop": "10.250.11.2",
+        "ping_received": true
+      }
+    ]
+  }
+}

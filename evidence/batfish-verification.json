@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-12-03T10:07:18Z",
+  "offline": {
+    "snapshot": "client-access",
+    "filter": "LAB_IN",
+    "modeled_flows": [
+      {
+        "protocol": "ICMP",
+        "destination_port": null,
+        "action": "PERMIT"
+      },
+      {
+        "protocol": "TCP",
+        "destination_port": "18080",
+        "action": "DENY"
+      }
+    ]
+  },
+  "live": {
+    "icmp": "allowed",
+    "tcp_18080": "denied",
+    "counter_incremented": true,
+    "tcp_restored": true
+  }
+}

@@ -1,8 +1,8 @@
 # IP Network Observability Lab
 
-A local system integration lab for metric collection, fault detection, and recovery. The runnable milestone uses the native Windows build of Prometheus and a small Python exporter.
+A Windows and Ubuntu system integration lab covering routing, network automation, monitoring, and application delivery. On Ubuntu, it verifies OSPF and iBGP failover, compares Batfish ACL analysis with live traffic, and checks Helm rollback and Argo CD deployment from Git.
 
-Prometheus scraped the custom gauge, detected an exporter outage, entered `pending` and then `firing`, and cleared the alert after the exporter restarted. The lab records each observation through the Prometheus API.
+On Windows, Prometheus scraped a Python exporter, detected its outage, and cleared the alert after restart. Alertmanager delivered both the firing and resolved notifications. The lab records those events through the Prometheus API and a test webhook.
 
 [中文说明](docs/README.zh-CN.md) · [Verification record](evidence/verification.md) · [Network automation roadmap](docs/network-automation.md)
 
@@ -38,9 +38,14 @@ Replace the example binary path with your installation path. The probe uses loop
 | --- | --- |
 | Python exporter and Prometheus scrape | Verified on Windows |
 | Alert-rule evaluation and recovery | Verified on Windows |
-| Containerlab / FRRouting, Netmiko / Nornir, Batfish | Planned |
-| Dockprom, Grafana dashboard, Alertmanager delivery | Planned |
-| Argo CD and Robot Framework | Planned |
+| Containerlab / FRRouting, OSPF, iBGP and link failover | [Verified on Ubuntu](evidence/routing-verification.json) · [Screenshot](evidence/screenshots/containerlab-routing.png) |
+| Netmiko / Nornir interface inventory over SSH | [Verified on Ubuntu](evidence/router-interface-audit.csv) · [Screenshot](evidence/screenshots/router-ssh.png) |
+| Batfish offline ACL and live policy comparison | [Verified on Ubuntu](evidence/batfish-verification.json) · [Screenshot](evidence/screenshots/batfish-policy.png) |
+| Grafana dashboard provisioned and queried | [Verified on Windows](evidence/grafana-verification.json) |
+| Alertmanager webhook delivery and recovery | [Verified on Windows](evidence/alert-delivery.json) |
+| Kubernetes Guestbook deployment, Redis write/read, and rollback | [Verified on MicroK8s](evidence/guestbook-verification.json) |
+| Dockprom and cAdvisor container telemetry | [Verified on Ubuntu](evidence/dockprom-verification.json) · [Grafana screenshot](evidence/screenshots/dockprom-grafana.png) |
+| K3s, Helm, Argo CD and Robot Framework | [Verified on Ubuntu](evidence/gitops-verification.json) · [Screenshot](evidence/screenshots/k3s-gitops-robot.png) |
+| DevStack, Neutron private subnet, and Nova CirrOS instance | [Reproduction steps](devstack/README.md) · [Verified on Ubuntu](evidence/devstack-verification.json) · [Screenshot](evidence/screenshots/devstack-cirros.png) |
 
 This is a personal lab built around open-source tools. See the [Prometheus rules documentation](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) for the alert lifecycle.
-

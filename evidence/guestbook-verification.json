@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-12-03T08:51:26.563260+00:00",
+  "kubernetes_distribution": "MicroK8s",
+  "manifest_revision": "62406a55786297fbb32def2f18cf0b93d6403753",
+  "checks": [
+    "frontend HTTP 200",
+    "application Redis write and read-back",
+    "verified Deployment rollout",
+    "verified rollback and data read-back"
+  ]
+}

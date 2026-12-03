@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-12-02T13:23:47.251957+00:00",
+  "alertmanager": "alertmanager, version 0.35.1 (branch: HEAD, revision: cc2a702d3833dcdb115465827b2820cdef8a0a38)",
+  "notifications": [
+    {
+      "alert": "IntegrationLabTargetDown",
+      "state": "firing",
+      "elapsed_s": 22.6
+    },
+    {
+      "alert": "IntegrationLabTargetDown",
+      "state": "resolved",
+      "elapsed_s": 25.5
+    }
+  ]
+}

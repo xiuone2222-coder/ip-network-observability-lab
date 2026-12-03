@@ -1,0 +1,45 @@
+services:
+  prometheus:
+    container_name: integration-dockprom-prometheus
+  alertmanager:
+    container_name: integration-dockprom-alertmanager
+    volumes:
+      - ./integration-alertmanager.yml:/etc/alertmanager/config.yml:ro
+  nodeexporter:
+    container_name: integration-dockprom-nodeexporter
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.55.1
+    container_name: integration-dockprom-cadvisor
+    cgroup: host
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=5s
+    volumes:
+      - /var/lib/containerd:/var/lib/containerd:ro
+  grafana:
+    container_name: integration-dockprom-grafana
+    volumes:
+      - ./integration-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./integration-containers.json:/etc/grafana/provisioning/dashboards/integration-containers.json:ro
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+  pushgateway:
+    container_name: integration-dockprom-pushgateway
+  caddy:
+    container_name: integration-dockprom-caddy
+    ports: !reset []
+  sample:
+    image: busybox:1.37.0
+    container_name: integration-dockprom-sample
+    command: ["sh", "-c", "while true; do sleep 60; done"]
+    labels:
+      integration_lab: dockprom
+    networks:
+      - monitor-net
+networks:
+  monitor-net:
+    internal: true

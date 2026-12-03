@@ -1,0 +1,5 @@
+apiVersion: v2
+name: integration-web
+version: 0.1.0
+appVersion: "1"
+description: Minimal web workload for Helm, Argo CD and Robot Framework verification.

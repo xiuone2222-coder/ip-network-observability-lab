@@ -21,4 +21,3 @@ class MetricsHandler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     with HTTPServer(("127.0.0.1", 29108), MetricsHandler) as server:
         server.serve_forever()
-

@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-12-03T11:49:37Z",
+  "devstack_revision": "da2f4d73f5ad74fc8ecfbe15bd7e20f6b0982dbb",
+  "keystone": "passed",
+  "nova_compute": "up",
+  "neutron_subnet": "192.168.239.0/24",
+  "instance": {
+    "addresses": {
+      "integration-devstack-private": [
+        "192.168.239.130"
+      ]
+    },
+    "name": "integration-devstack-cirros",
+    "status": "ACTIVE"
+  },
+  "platform": "Ubuntu 24.04 on VMware Workstation",
+  "nova_virtualization": "QEMU"
+}

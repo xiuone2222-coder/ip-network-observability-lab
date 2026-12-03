@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-12-03T08:45:55.618043+00:00",
+  "grafana_version": "13.3.2",
+  "dashboard": "Local service health",
+  "panel_ids": [
+    1,
+    2
+  ],
+  "prometheus_observations": [
+    {
+      "expression": "up{job=\"windows_lab\"}",
+      "value": 1
+    },
+    {
+      "expression": "integration_lab_ready{job=\"windows_lab\"}",
+      "value": 1
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "uid": "integration-dockprom",
+  "title": "Dockprom · Linux container telemetry",
+  "schemaVersion": 39,
+  "time": {"from": "now-5m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "title": "cAdvisor scrape status",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "integration-prometheus"},
+      "fieldConfig": {"defaults": {"mappings": [{"type": "value", "options": {"1": {"text": "UP", "color": "green"}, "0": {"text": "DOWN", "color": "red"}}}]}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "up{job=\"cadvisor\"}", "instant": true, "range": false}]
+    },
+    {
+      "id": 2,
+      "title": "Sample container memory working set",
+      "type": "stat",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "integration-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "bytes", "color": {"mode": "fixed", "fixedColor": "blue"}}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "container_memory_working_set_bytes{container_label_integration_lab=\"dockprom\"}", "instant": true, "range": false}]
+    },
+    {
+      "id": 3,
+      "title": "Sample container cumulative CPU time",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "integration-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "sum(container_cpu_usage_seconds_total{container_label_integration_lab=\"dockprom\"})", "legendFormat": "integration-dockprom-sample"}]
+    }
+  ]
+}

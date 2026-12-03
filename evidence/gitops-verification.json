@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-12-03T10:23:36Z",
+  "k3s_node_ready": true,
+  "helm": "v4.3.2+g8346aaa",
+  "helm_release_deployed": true,
+  "argo_cd": {
+    "before": "0a8936bc252ec773eca07f4555ab27bdcb766b6d",
+    "after": "5ca69db131a8d652687b2242ba076dcfd978f92d",
+    "sync": "Synced",
+    "health": "Healthy"
+  },
+  "http_before": "integration-gitops-v1",
+  "http_after": "integration-gitops-v2",
+  "robot": "PASS",
+  "robot_cases": [
+    "HTTP message matches revision",
+    "missing resource returns 404"
+  ],
+  "helm_upgrade_and_rollback": {
+    "initial_revision": 2,
+    "restored_value": "integration-gitops-v1",
+    "status": "passed"
+  }
+}

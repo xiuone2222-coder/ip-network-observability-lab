@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: integration-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: integration-web
+  template:
+    metadata:
+      labels:
+        app: integration-web
+    spec:
+      containers:
+        - name: http
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MESSAGE
+              value: {{ .Values.message | quote }}
+          command: ["sh", "-ec"]
+          args:
+            - mkdir -p /www; printf '%s\n' "$MESSAGE" > /www/index.html; exec httpd -f -p 8080 -h /www
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: integration-web
+spec:
+  selector:
+    app: integration-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
