@@ -4,7 +4,9 @@ A Windows and Ubuntu system integration lab covering routing, network automation
 
 On Windows, Prometheus scraped a Python exporter, detected its outage, and cleared the alert after restart. Alertmanager delivered both the firing and resolved notifications. The lab records those events through the Prometheus API and a test webhook.
 
-[中文说明](docs/README.zh-CN.md) · [Verification record](evidence/verification.md) · [Network automation roadmap](docs/network-automation.md)
+[中文说明](docs/README.zh-CN.md) · [Live screenshots](evidence/live-screens.md) · [Verification record](evidence/verification.md) · [Network automation roadmap](docs/network-automation.md)
+
+[![Live Grafana dashboard showing Linux host CPU, memory, and load](evidence/screenshots/live/17-grafana-docker-host-live.png)](evidence/live-screens.md)
 
 ## Architecture
 
@@ -46,6 +48,6 @@ Replace the example binary path with your installation path. The probe uses loop
 | Kubernetes Guestbook deployment, Redis write/read, and rollback | [Verified on MicroK8s](evidence/guestbook-verification.json) |
 | Dockprom and cAdvisor container telemetry | [Verified on Ubuntu](evidence/dockprom-verification.json) · [Grafana screenshot](evidence/screenshots/dockprom-grafana.png) |
 | K3s, Helm, Argo CD and Robot Framework | [Verified on Ubuntu](evidence/gitops-verification.json) · [Screenshot](evidence/screenshots/k3s-gitops-robot.png) |
-| DevStack, Neutron private subnet, and Nova CirrOS instance | [Reproduction steps](devstack/README.md) · [Verified on Ubuntu](evidence/devstack-verification.json) · [Screenshot](evidence/screenshots/devstack-cirros.png) |
+| DevStack, Neutron private subnet, and Nova CirrOS instance | [Reproduction steps](devstack/README.md) · [Verified on Ubuntu](evidence/devstack-verification.json) · [Live Horizon screenshot](evidence/screenshots/live/08-openstack-instances-live.png) |
 
 This is a personal lab built around open-source tools. See the [Prometheus rules documentation](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) for the alert lifecycle.

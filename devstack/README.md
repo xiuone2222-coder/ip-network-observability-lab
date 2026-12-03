@@ -54,6 +54,6 @@ bash devstack/verify.sh /opt/stack/devstack
 
 脚本检查 Keystone 是否能签发令牌、Nova 计算服务是否为 `up`，并在 Neutron 中创建实验用的 `192.168.239.0/24` 私有子网。然后它用 Glance 里的 CirrOS 镜像启动实例，确认状态为 `ACTIVE` 且分配了子网内的地址。脚本会复用同名实验资源，便于重复检查。
 
-实测实例进入 `ACTIVE`，在私有子网分配到 `192.168.239.130`。[验收记录](../evidence/devstack-verification.json) · [实测截图](../evidence/screenshots/devstack-cirros.png)
+实测实例进入 `ACTIVE`，在私有子网分配到 `192.168.239.130`。[验收记录](../evidence/devstack-verification.json) · [Horizon 实例页面](../evidence/screenshots/live/08-openstack-instances-live.png) · [Horizon 私有网络页面](../evidence/screenshots/live/12-openstack-private-network-live.png) · [运行结果摘要](../evidence/screenshots/devstack-cirros.png)
 
 若过早创建实例时收到 `Host is not mapped to any cell`，等待 `stack.sh` 完成并检查宿主机已在 `cell1` 中登记，再重新创建实验实例。可以用 `nova-manage cell_v2 list_hosts` 检查登记情况。[Nova 管理命令](https://docs.openstack.org/nova/2026.1/cli/nova-manage.html#cell-v2-list-hosts)
