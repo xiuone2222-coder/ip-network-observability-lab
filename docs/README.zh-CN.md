@@ -10,4 +10,4 @@
 | `firing` | 规则持续满足了配置中的 `for: 12s`。 |
 | 恢复到 `up = 1` | 恢复抓取，告警状态解除。 |
 
-[实拍界面](../evidence/live-screens.md) · [监控运行步骤](../README.md#run-the-verification) · [全项验收记录](../README.md#scope) · [容器路由与自动化](network-automation.md) · [Linux 容器监控](../monitoring/README.md#linux-docker-monitoring) · [K3s／GitOps](../gitops/README.md) · [DevStack](../devstack/README.md)
+[实拍界面](../evidence/live-screens.md) · [监控运行步骤](../README.md#windows-快速复现) · [全项验收记录](../README.md#实验与验收) · [容器路由与自动化](network-automation.md) · [Linux 容器监控](../monitoring/README.md#linux-docker-monitoring) · [K3s／GitOps](../gitops/README.md) · [DevStack](../devstack/README.md)
